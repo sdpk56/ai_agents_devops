@@ -1,0 +1,291 @@
+/* Custom styles */
+.sidebar-icon {
+    @apply w-12 h-12 flex items-center justify-center rounded-lg text-gray-400 hover:bg-gray-700 hover:text-white transition-colors cursor-pointer;
+}
+
+.sidebar-icon.active {
+    @apply bg-blue-600 text-white;
+}
+
+.agent-tab {
+    @apply px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-gray-600 transition-colors whitespace-nowrap flex items-center;
+}
+
+.agent-tab.active {
+    @apply bg-blue-600;
+}
+
+.message {
+    @apply max-w-3xl rounded-lg p-4;
+}
+
+.message.user {
+    @apply bg-blue-600 ml-auto;
+}
+
+.message.assistant {
+    @apply bg-gray-700;
+}
+
+.message pre {
+    @apply bg-gray-800 p-3 rounded-lg overflow-x-auto my-2;
+}
+
+.message code {
+    @apply font-mono text-sm;
+}
+
+.message ul, .message ol {
+    @apply ml-4 my-2;
+}
+
+.message li {
+    @apply mb-1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+}
+
+/* Loading animation */
+.typing-indicator {
+    @apply flex space-x-1;
+}
+
+.typing-indicator span {
+    @apply w-2 h-2 bg-gray-400 rounded-full;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { 
+        transform: scale(0);
+    } 40% { 
+        transform: scale(1.0);
+    }
+}
+
+/* Markdown styles */
+.prose {
+    @apply max-w-none;
+}
+
+.prose p {
+    @apply mb-2;
+}
+
+.prose h1 {
+    @apply text-2xl font-bold mb-4;
+}
+
+.prose h2 {
+    @apply text-xl font-bold mb-3;
+}
+
+.prose h3 {
+    @apply text-lg font-bold mb-2;
+}
+
+.prose code {
+    @apply bg-gray-800 px-1 py-0.5 rounded text-sm;
+}
+
+.prose pre {
+    @apply bg-gray-800 p-3 rounded-lg overflow-x-auto my-2;
+}
+
+/* Agent card */
+.agent-card {
+    @apply bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-colors cursor-pointer;
+}
+
+.agent-card.selected {
+    @apply ring-2 ring-blue-500;
+}
+
+.agent-icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center text-2xl;
+}
+
+/* Better code block styling */
+.message pre {
+    @apply bg-gray-900 p-4 rounded-lg overflow-x-auto my-3 border border-gray-700;
+    max-width: 100%;
+}
+
+.message code {
+    @apply font-mono text-sm;
+}
+
+.message pre code {
+    @apply bg-transparent p-0 text-gray-200;
+}
+
+/* Language badge */
+.message pre::before {
+    content: attr(class);
+    @apply block text-xs text-gray-500 mb-2 uppercase tracking-wider;
+}
+
+/* Inline code */
+.message p code {
+    @apply bg-gray-800 px-2 py-1 rounded text-sm text-orange-400;
+}
+
+/* Bullet points */
+.message ul {
+    @apply list-disc ml-6 my-3 space-y-1;
+}
+
+.message li {
+    @apply text-gray-300;
+}
+
+/* Bold text */
+.message strong {
+    @apply text-blue-400 font-semibold;
+}
+
+/* Code block styling */
+.message pre {
+    background-color: #1e1e1e;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 8px 0;
+    overflow-x: auto;
+    border: 1px solid #333;
+}
+
+.message pre code {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d4d4d4;
+    background: transparent;
+    padding: 0;
+}
+
+/* Inline code */
+.message p code {
+    background-color: #2d2d2d;
+    color: #e6e6e6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+    border: 1px solid #444;
+}
+
+/* Syntax highlighting colors (optional) */
+.token.comment { color: #6a9955; }
+.token.keyword { color: #569cd6; }
+.token.string { color: #ce9178; }
+.token.function { color: #dcdcaa; }
+.token.number { color: #b5cea8; }
+.token.operator { color: #d4d4d4; }
+
+
+/* Code block styling */
+.code-section {
+    @apply my-4 rounded-lg overflow-hidden border border-gray-700;
+}
+
+.code-header {
+    @apply bg-gray-800 px-4 py-2 flex justify-between items-center border-b border-gray-700;
+}
+
+.code-header button {
+    @apply text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded transition-colors;
+}
+
+.message pre {
+    @apply m-0 p-4 overflow-x-auto;
+    background-color: #0d1117;
+}
+
+.message code {
+    @apply font-mono text-sm;
+    color: #e6edf3;
+}
+
+/* Syntax highlighting colors */
+.hljs-keyword { color: #ff7b72; }
+.hljs-string { color: #a5d6ff; }
+.hljs-comment { color: #8b949e; font-style: italic; }
+.hljs-function { color: #d2a8ff; }
+.hljs-number { color: #79c0ff; }
+.hljs-operator { color: #ff7b72; }
+.hljs-attr { color: #79c0ff; }
+
+/* Explanation section */
+.explanation-section {
+    @apply bg-gray-800 p-4 rounded-lg mb-4 border-l-4 border-blue-500;
+    background: linear-gradient(to right, #1e2a3a, #1a2634);
+}
+
+/* Notes section */
+.notes-section {
+    @apply bg-gray-800 p-4 rounded-lg mb-4 border-l-4 border-yellow-500;
+    background: linear-gradient(to right, #2a2a1a, #1e1e1e);
+}
+
+.notes-section ul {
+    @apply space-y-1;
+}
+
+.notes-section li {
+    @apply text-sm;
+}
+
+/* Copy button animation */
+.copy-btn {
+    @apply transition-all duration-200;
+}
+
+.copy-btn:active {
+    @apply transform scale-95;
+}
+
+/* Message container improvements */
+.message.assistant {
+    @apply bg-gray-800;
+    max-width: 85%;
+}
+
+.message pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.message pre::-webkit-scrollbar-track {
+    @apply bg-gray-800;
+}
+
+.message pre::-webkit-scrollbar-thumb {
+    @apply bg-gray-600 rounded-full;
+}
+
+.message pre::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+}
