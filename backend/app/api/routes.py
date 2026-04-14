@@ -5,9 +5,13 @@ import asyncio
 from app.agents.aws_architect_agent import AutonomousAWSAgent
 from app.agents.aws_architect_agent_enhanced import EnhancedAWSAgent
 from app.agents.github_devops_agent import GitHubDevOpsAgent
+from app.agents.enhanced_code_agent.agent import EnhancedCodeAgent
+from app.agents.infra_agent_enhanced import EnhancedInfrastructureAgent
+from app.agents.infra_copilot_agent import InfrastructureCopilot
+
 
 from app.agents import (
-    OrchestratorAgent, CodeAgent, InfrastructureAgent,
+    OrchestratorAgent, InfrastructureAgent,
     KubernetesAgent, MonitoringAgent,
     SecurityAgent, IncidentAgent
 )
@@ -16,11 +20,11 @@ router = APIRouter()
 
 # Initialize agents
 agents = {
-    'code': CodeAgent(),
-    'infra': InfrastructureAgent(),
+    'code': EnhancedCodeAgent(),
+    'infra': InfrastructureCopilot(),
     'github': GitHubDevOpsAgent(
-        code_agent=CodeAgent(),  # Pass reference to code agent
-        infra_agent=InfrastructureAgent()  # Pass reference to infra agent
+        code_agent=EnhancedCodeAgent(),  # Pass reference to code agent
+        infra_agent=InfrastructureCopilot()  # Pass reference to infra agent
     ),
     'kubernetes': KubernetesAgent(),
     'aws': EnhancedAWSAgent(),

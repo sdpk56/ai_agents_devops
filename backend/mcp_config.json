@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "terraform": {
+      "command": "C:\\terraform\\terraform-mcp-server.exe",
+      "args": ["stdio"],
+      "env": {
+        "LOG_LEVEL": "info",
+        "TF_LOG_PATH": "C:\\terraform\\mcp-server.log"
+      }
+    }
+  }
+}
